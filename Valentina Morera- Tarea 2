@@ -1,0 +1,26 @@
+#ESCENARIO 2: Valentina Morera
+for lectura in range(10):
+    print(f"\n--- Lectura {lectura + 1} de 10 ---")
+
+    try:
+        presion = float(input("Ingrese la presión actual en Bar: "))
+    except ValueError:
+        print("Entrada inválida. Ingrese un número decimal.")
+        continue
+
+    if presion > 6.0:
+        print("CRÍTICO: Ruptura inminente (Presión > 6.0 Bar). Abortar.")
+        break
+
+    elif presion < 2.0:
+        print("Acción: Inyectando presión a la red (inyectar_gas)")
+        presion += 0.5
+
+    elif 2.0 <= presion <= 4.5:
+        print("Acción: Flujo nominal estabilizado (flujo_normal)")
+        presion += 0.1
+
+    else:
+        # Presión entre 4.51 Bar y 6.0 Bar
+        print("Acción: Purga de emergencia abierta (abrir_escape)")
+        presion -= 0.8
